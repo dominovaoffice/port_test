@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak B — Software Engineer | Full Stack | UI/UX</title>
+  <meta name="description" content="Portfolio of a Software Developer, Full Stack Developer, and UI/UX Designer." />
+  <meta name="keywords" content="Deepak, Software Developer, Full Stack, UI/UX, AI, Chennai, Java, Portfolio" />
+  <meta property="og:title" content="Developer Portfolio" />
+  <meta property="og:description" content="Building practical, scalable, and impactful digital solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- Target Cursor -->
+  <div class="target-cursor-wrapper" id="targetCursor">
+    <div class="target-cursor-dot" id="cursorDot"></div>
+    <div class="target-cursor-corner corner-tl"></div>
+    <div class="target-cursor-corner corner-tr"></div>
+    <div class="target-cursor-corner corner-br"></div>
+    <div class="target-cursor-corner corner-bl"></div>
+  </div>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        <span class="logo-bracket">[</span>DB<span class="logo-bracket">]</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="navigation">
+        <li><a href="#about" class="nav-link cursor-target" data-section="about">About</a></li>
+        <li><a href="#experience" class="nav-link cursor-target" data-section="experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link cursor-target" data-section="projects">Projects</a></li>
+        <li><a href="#skills" class="nav-link cursor-target" data-section="skills">Skills</a></li>
+        <li><a href="#achievements" class="nav-link cursor-target" data-section="achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-link cursor-target" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero-section" id="hero">
+    <!-- ShapeGrid background canvas -->
+    <canvas id="shapeGridCanvas" class="shapegrid-canvas" aria-hidden="true"></canvas>
+    <!-- Lightning background canvas -->
+    <canvas id="lightningCanvas" class="lightning-container" aria-hidden="true"></canvas>
+    <!-- Left-side text readability overlay -->
+    <div class="hero-overlay"></div>
+
+    <div class="hero">
+
+    <!-- LEFT: Content -->
+    <div class="hero-content">
+      <div class="hero-badge reveal-up">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+      <div class="hero-location reveal-up" style="--delay:0.05s">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Chennai, Tamil Nadu, India
+      </div>
+
+      <h1 class="hero-name reveal-up" style="--delay:0.1s">Deepak B<span class="hero-dot">.</span></h1>
+
+      <div class="hero-titles reveal-up" style="--delay:0.18s">
+        <span class="title-prefix">I'm a&nbsp;</span>
+        <div class="titles-rotator" id="titlesRotator">
+          <span class="rotating-title active">Software Developer</span>
+          <span class="rotating-title">Full Stack Developer</span>
+          <span class="rotating-title">UI/UX Designer</span>
+          <span class="rotating-title">AI Enthusiast</span>
+        </div>
+      </div>
+
+      <p class="hero-tagline reveal-up" style="--delay:0.26s">
+        <span id="typingText"></span><span class="typing-cursor">|</span>
+      </p>
+
+      <p class="hero-intro reveal-up" style="--delay:0.34s">
+        Full Stack Developer skilled in Java, SQL &amp; Web Technologies.<br>
+        Building user-centric, impactful software — one line at a time.
+      </p>
+
+      <div class="hero-cta reveal-up" style="--delay:0.42s">
+        <a href="#projects" class="btn btn-primary cursor-target" id="viewProjectsBtn">
+          <span>View Projects</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="Resume.pdf" download="Resume.pdf" class="btn btn-download cursor-target" id="downloadResumeBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Resume</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary cursor-target" id="contactBtn">Contact Me</a>
+      </div>
+
+      <!-- Social quick links -->
+      <div class="hero-socials reveal-up" style="--delay:0.5s">
+        <a href="https://www.linkedin.com/in/deepak-b-34734b279?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="social-link cursor-target" aria-label="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="mailto:2022peccb305@gmail.com" class="social-link cursor-target" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+        <a href="tel:+919025092699" class="social-link cursor-target" aria-label="Phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <div class="social-divider"></div>
+        <span class="hero-scroll-label">Scroll</span>
+        <div class="scroll-line-v"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Profile Image -->
+    <div class="hero-visual">
+      <div class="profile-frame reveal-right">
+        <div class="profile-ring-1"></div>
+        <div class="profile-ring-2"></div>
+        <div class="profile-glow"></div>
+        <div class="profile-img-wrap">
+          <img src="profile.jpg" alt="Deepak B — Software Developer" class="profile-img" loading="eager" />
+        </div>
+        <!-- floating tech badges -->
+        <div class="float-badge fb-1">
+          <span>☕</span> Java
+        </div>
+        <div class="float-badge fb-2">
+          <span>⚛️</span> Full Stack
+        </div>
+        <div class="float-badge fb-3">
+          <span>🎨</span> UI/UX
+        </div>
+        <div class="float-badge fb-4">
+          <span>🤖</span> AI
+        </div>
+      </div>
+    </div>
+
+    </div><!-- /.hero inner grid -->
+  </section><!-- /.hero-section -->
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">01</span>
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal-left">
+          <div id="fallingTextContainer" class="falling-text-container about-lead">
+            <div id="fallingTextTarget" class="falling-text-target"></div>
+            <div id="fallingTextCanvas" class="falling-text-canvas"></div>
+          </div>
+          <p class="about-body">Proficient in Java, SQL, and web technologies, with a strong understanding of SDLC. Skilled in Agile methodologies and CRM concepts. Proven ability to mentor 40+ teams. Focused on building user-centric, impactful software that solves real problems.</p>
+          <div class="about-edu reveal-up" style="--delay:0.2s">
+            <div class="edu-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div class="edu-info">
+              <strong>B.Tech in Computer Science &amp; Business Systems</strong>
+              <span>Panimalar Engineering College, Chennai</span>
+              <span class="edu-cgpa">CGPA: 7.4</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-stats reveal-right">
+          <div class="stat-card" data-count="40" data-suffix="+">
+            <div class="stat-number"><span class="counter">0</span><span class="stat-suffix">+</span></div>
+            <div class="stat-label">Teams Mentored</div>
+          </div>
+          <div class="stat-card" data-count="7" data-suffix="">
+            <div class="stat-number"><span class="counter">0</span></div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-card" data-count="10" data-suffix="+">
+            <div class="stat-number"><span class="counter">0</span><span class="stat-suffix">+</span></div>
+            <div class="stat-label">Certifications</div>
+          </div>
+          <div class="stat-card" data-count="2" data-suffix="">
+            <div class="stat-number"><span class="counter">0</span></div>
+            <div class="stat-label">Internships</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Experience</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal-left">
+          <div class="timeline-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">Java Full Stack Intern</h3>
+                <span class="timeline-company">GB Tech Corp</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-period">Jun 2025 – Jul 2025</span>
+                <span class="timeline-type">On-site · Chennai</span>
+              </div>
+            </div>
+            <div class="timeline-project">
+              <span class="project-label">Project:</span>
+              <strong>ParkLink – Smart Parking Rental Platform</strong>
+            </div>
+            <ul class="timeline-achievements">
+              <li>Integrated frontend and backend systems for seamless data flow</li>
+              <li>Built full booking flow and real-time availability tracking</li>
+              <li>Enhanced overall platform user experience and performance</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-right">
+          <div class="timeline-marker">
+            <div class="marker-dot"></div>
+            <div class="marker-line"></div>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-role">UI/UX Intern</h3>
+                <span class="timeline-company">Retech Solution Pvt Ltd</span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-period">Aug 2024</span>
+                <span class="timeline-type">On-site</span>
+              </div>
+            </div>
+            <div class="timeline-project">
+              <span class="project-label">Project:</span>
+              <strong>E-Commerce Mobile App</strong>
+            </div>
+            <ul class="timeline-achievements">
+              <li>Designed intuitive wireframes and interactive prototypes in Figma</li>
+              <li>Improved usability scores and boosted user engagement metrics</li>
+            </ul>
+            <div class="timeline-tags">
+              <span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span><span class="tag">UX Research</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Projects</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="filter-bar reveal-up" style="--delay:0.15s" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="ai">AI / ML</button>
+        <button class="filter-btn" data-filter="iot">IoT</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="testing">Testing</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- ParkLink -->
+        <div class="project-card reveal-up cursor-target" data-category="fullstack" style="--delay:0.05s">
+          <div class="project-thumb">
+            <img src="img_parklink.png" alt="ParkLink Smart Parking" loading="lazy" class="project-thumb-img" />
+            <div class="thumb-overlay">
+              <span class="thumb-category">Full Stack</span>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">ParkLink</h3>
+                <p class="project-subtitle">Smart Parking Rental Platform</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge featured">Featured</span>
+                <span class="project-badge internship">Internship</span>
+              </div>
+            </div>
+            <p class="project-desc">A full-stack smart parking solution enabling real-time slot booking, availability tracking, and seamless payment integration. Built during internship at GB Tech Corp.</p>
+            <div class="project-expand" id="project-expand-1">
+              <div class="expand-content">
+                <h4>Key Features</h4>
+                <ul>
+                  <li>Real-time parking slot availability tracking</li>
+                  <li>User authentication and booking management</li>
+                  <li>Integrated payment gateway flow</li>
+                  <li>Admin dashboard for slot management</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-1" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Pricing AI -->
+        <div class="project-card reveal-up cursor-target" data-category="ai" style="--delay:0.1s">
+          <div class="project-thumb">
+            <img src="img_ai.png" alt="Smart Pricing AI" loading="lazy" class="project-thumb-img" />
+            <div class="thumb-overlay">
+              <span class="thumb-category">AI / ML</span>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Smart Pricing AI</h3>
+                <p class="project-subtitle">AI-Powered Dynamic Pricing Platform</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge ai">AI</span>
+              </div>
+            </div>
+            <p class="project-desc">An intelligent pricing engine leveraging RAG and real-time data from Supabase and Firebase to generate dynamic, context-aware pricing strategies.</p>
+            <div class="project-expand" id="project-expand-2">
+              <div class="expand-content">
+                <h4>Key Features</h4>
+                <ul>
+                  <li>RAG-powered pricing intelligence engine</li>
+                  <li>Supabase backend with real-time sync</li>
+                  <li>Firebase for auth and push notifications</li>
+                  <li>Interactive analytics dashboard</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-2" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">RAG</span><span class="tag">Supabase</span><span class="tag">Firebase</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jewelry E-Commerce -->
+        <div class="project-card reveal-up" data-category="fullstack" style="--delay:0.15s">
+          <div class="project-thumb">
+            <img src="img_jewelry.png" alt="Jewelry E-Commerce" loading="lazy" class="project-thumb-img" />
+            <div class="thumb-overlay">
+              <span class="thumb-category">E-Commerce</span>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Jewelry E-Commerce</h3>
+                <p class="project-subtitle">Full-Stack Online Jewelry Store</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge">E-Commerce</span>
+              </div>
+            </div>
+            <p class="project-desc">A complete e-commerce platform for a jewelry brand with UPI payment integration, product catalog, shopping cart, and a polished UI optimized for conversions.</p>
+            <div class="project-expand" id="project-expand-3">
+              <div class="expand-content">
+                <h4>Key Features</h4>
+                <ul>
+                  <li>UPI payment gateway integration</li>
+                  <li>Product catalog with filters and search</li>
+                  <li>Responsive cart and checkout flow</li>
+                  <li>Admin panel for inventory management</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-3" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">UPI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infant Cry Recognition -->
+        <div class="project-card reveal-up" data-category="iot" style="--delay:0.2s">
+          <div class="project-thumb">
+            <img src="img_iot_baby.png" alt="Infant Cry Recognition" loading="lazy" class="project-thumb-img" />
+            <div class="thumb-overlay">
+              <span class="thumb-category">IoT</span>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Infant Cry Recognition</h3>
+                <p class="project-subtitle">Arduino-Based Baby Monitor System</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge iot">IoT</span>
+              </div>
+            </div>
+            <p class="project-desc">An Arduino-powered system that uses audio signal processing to detect and classify infant cry patterns, alerting caregivers with customized responses based on cry type.</p>
+            <div class="project-expand" id="project-expand-4">
+              <div class="expand-content">
+                <h4>Key Features</h4>
+                <ul>
+                  <li>Real-time audio signal processing on Arduino</li>
+                  <li>Multi-pattern cry classification</li>
+                  <li>Smart alert system for caregivers</li>
+                  <li>Low power consumption design</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-4" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">Arduino</span><span class="tag">C++</span><span class="tag">Signal Processing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rainwater Conservation -->
+        <div class="project-card reveal-up" data-category="iot" style="--delay:0.25s">
+          <div class="project-thumb">
+            <img src="img_rainwater.png" alt="Smart Rainwater Conservation" loading="lazy" class="project-thumb-img" />
+            <div class="thumb-overlay">
+              <span class="thumb-category">IoT</span>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Smart Rainwater Conservation</h3>
+                <p class="project-subtitle">IoT-Driven Water Management System</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge iot">IoT</span>
+              </div>
+            </div>
+            <p class="project-desc">A smart system applying IoT concepts for automated rainwater collection, filtration monitoring, and usage tracking — promoting sustainable water conservation practices.</p>
+            <div class="project-expand" id="project-expand-5">
+              <div class="expand-content">
+                <h4>Key Features</h4>
+                <ul>
+                  <li>Automated collection and overflow control</li>
+                  <li>Water quality and level sensors</li>
+                  <li>Usage analytics and alerts</li>
+                  <li>Eco-friendly impact tracking</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-5" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">IoT</span><span class="tag">Sensors</span><span class="tag">Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swiggy Testing -->
+        <div class="project-card reveal-up" data-category="testing" style="--delay:0.3s">
+          <div class="project-thumb project-thumb--gradient testing-thumb">
+            <div class="thumb-overlay always-show">
+              <span class="thumb-category">QA Testing</span>
+            </div>
+            <div class="thumb-pattern-testing">
+              <div class="tp-bug">🐛 Bug #001</div>
+              <div class="tp-bug">🔴 Critical</div>
+              <div class="tp-bug">✅ Pass</div>
+              <div class="tp-bug">⚠️ Edge case</div>
+              <div class="tp-stat">20+ bugs found</div>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Swiggy App Testing</h3>
+                <p class="project-subtitle">Comprehensive Manual Testing Project</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge testing">QA</span>
+              </div>
+            </div>
+            <p class="project-desc">Conducted thorough manual testing of the Swiggy food delivery application, identifying 20+ critical bugs across key user flows including ordering, payment, and delivery tracking.</p>
+            <div class="project-expand" id="project-expand-6">
+              <div class="expand-content">
+                <h4>Key Findings</h4>
+                <ul>
+                  <li>20+ bugs identified and documented</li>
+                  <li>Test cases for 15+ core user scenarios</li>
+                  <li>UI/UX inconsistencies catalogued</li>
+                  <li>Performance and edge case analysis</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-6" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">Manual Testing</span><span class="tag">Test Cases</span><span class="tag">Bug Reports</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Solar PV Innovation -->
+        <div class="project-card reveal-up" data-category="ai" style="--delay:0.35s">
+          <div class="project-thumb project-thumb--gradient solar-thumb">
+            <div class="thumb-overlay always-show">
+              <span class="thumb-category">Research</span>
+            </div>
+            <div class="thumb-pattern-solar">
+              <div class="solar-grid">
+                <div class="solar-cell"></div><div class="solar-cell"></div>
+                <div class="solar-cell"></div><div class="solar-cell"></div>
+                <div class="solar-cell"></div><div class="solar-cell"></div>
+                <div class="solar-cell"></div><div class="solar-cell"></div>
+                <div class="solar-cell active"></div>
+              </div>
+              <div class="solar-label">☀️ Ongoing Research</div>
+            </div>
+          </div>
+          <div class="project-inner">
+            <div class="project-top">
+              <div>
+                <h3 class="project-title">Luminiferous Efficacy</h3>
+                <p class="project-subtitle">Solar PV Innovation Research</p>
+              </div>
+              <div class="project-badges">
+                <span class="project-badge ongoing pulse-badge">Ongoing</span>
+              </div>
+            </div>
+            <p class="project-desc">An ongoing research initiative exploring efficiency improvements in Solar Photovoltaic systems, applying data analysis to optimize energy output and reduce losses in solar installations.</p>
+            <div class="project-expand" id="project-expand-7">
+              <div class="expand-content">
+                <h4>Research Focus</h4>
+                <ul>
+                  <li>Solar PV efficiency optimization models</li>
+                  <li>Energy loss pattern analysis</li>
+                  <li>Data-driven performance prediction</li>
+                  <li>Sustainable energy impact assessment</li>
+                </ul>
+              </div>
+            </div>
+            <button class="expand-btn" data-target="project-expand-7" aria-expanded="false">
+              <span class="expand-text">Show more</span>
+              <svg class="expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="project-tags">
+              <span class="tag">Research</span><span class="tag">Solar PV</span><span class="tag">Data Analysis</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-group reveal-up" style="--delay:0.1s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">⌨️</span>
+            <h3 class="skill-group-title">Languages</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Java</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Python</span><span class="skill-pct">70%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>SQL</span><span class="skill-pct">80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Testing</span><span class="skill-pct">75%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group reveal-up" style="--delay:0.2s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">🌐</span>
+            <h3 class="skill-group-title">Web Technologies</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>HTML &amp; CSS</span><span class="skill-pct">90%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Testing</span><span class="skill-pct">75%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Responsive Design</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-group reveal-up" style="--delay:0.3s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">🗄️</span>
+            <h3 class="skill-group-title">Databases</h3>
+          </div>
+          <div class="skill-pill-grid">
+            <span class="skill-pill">SQLite</span>
+            <span class="skill-pill">Supabase</span>
+            <span class="skill-pill">Firebase</span>
+            <span class="skill-pill">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal-up" style="--delay:0.4s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">🛠️</span>
+            <h3 class="skill-group-title">Tools &amp; Platforms</h3>
+          </div>
+          <div class="skill-pill-grid">
+            <span class="skill-pill">GitHub</span>
+            <span class="skill-pill">VS Code</span>
+            <span class="skill-pill">Eclipse</span>
+            <span class="skill-pill">Figma</span>
+            <span class="skill-pill">Canva</span>
+            <span class="skill-pill">Antigravity AI</span>
+            <span class="skill-pill">Google Stitch</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal-up" style="--delay:0.5s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">💡</span>
+            <h3 class="skill-group-title">Concepts</h3>
+          </div>
+          <div class="skill-pill-grid">
+            <span class="skill-pill">SDLC</span>
+            <span class="skill-pill">Agile</span>
+            <span class="skill-pill">CRM</span>
+            <span class="skill-pill">Manual Testing</span>
+            <span class="skill-pill">UI/UX Design</span>
+            <span class="skill-pill">RAG</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal-up" style="--delay:0.6s">
+          <div class="skill-group-header">
+            <span class="skill-group-icon">🎨</span>
+            <h3 class="skill-group-title">Design</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>UI/UX Design</span><span class="skill-pct">80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Figma</span><span class="skill-pct">82%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Prototyping</span><span class="skill-pct">75%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACHIEVEMENTS ==================== -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">05</span>
+        <h2 class="section-title" id="achievementsTitle">Achievements &amp; Certifications</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="achievements-certifications-grid">
+        <div class="achievement-side">
+          <h3 class="sub-section-title reveal-up">🏆 Achievements</h3>
+          <div class="achievements-list">
+
+            <div class="achievement-card reveal-left" style="--delay:0.1s">
+              <div class="achievement-glyph">🥇</div>
+              <div class="achievement-content">
+                <h4>Best Paper Award</h4>
+                <p>8th International Conference — Recognized for outstanding research contribution in the technical domain.</p>
+              </div>
+            </div>
+
+            <div class="achievement-card reveal-left" style="--delay:0.2s">
+              <div class="achievement-glyph">👥</div>
+              <div class="achievement-content">
+                <h4>Mentored <span class="highlight-counter" data-count="40">0</span>+ Teams</h4>
+                <p>Successfully guided and evaluated over 40 teams across academic and technical competitions, demonstrating strong leadership and communication skills.</p>
+              </div>
+            </div>
+
+            <div class="achievement-card reveal-left" style="--delay:0.3s">
+              <div class="achievement-glyph">⭐</div>
+              <div class="achievement-content">
+                <h4>Student Peer Evaluator</h4>
+                <p>Tech Star Summit 2025 — Selected as peer evaluator, assessing technical projects and providing structured feedback.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="certification-side">
+          <h3 class="sub-section-title reveal-up">📜 Certifications</h3>
+          <div class="cert-list">
+
+            <div class="cert-card reveal-right" style="--delay:0.1s">
+              <div class="cert-left">
+                <div class="cert-logo">IS</div>
+                <div>
+                  <div class="cert-name">Prompt Engineering</div>
+                  <div class="cert-issuer">Infosys Springboard</div>
+                </div>
+              </div>
+              <span class="cert-verified">✓ Verified</span>
+            </div>
+
+            <div class="cert-card reveal-right" style="--delay:0.2s">
+              <div class="cert-left">
+                <div class="cert-logo">IS</div>
+                <div>
+                  <div class="cert-name">Agile Methodology</div>
+                  <div class="cert-issuer">Infosys Springboard</div>
+                </div>
+              </div>
+              <span class="cert-verified">✓ Verified</span>
+            </div>
+
+            <div class="cert-card reveal-right" style="--delay:0.3s">
+              <div class="cert-left">
+                <div class="cert-logo">AC</div>
+                <div>
+                  <div class="cert-name">Software Engineering</div>
+                  <div class="cert-issuer">Accenture via Forage</div>
+                </div>
+              </div>
+              <span class="cert-verified">✓ Verified</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-number">06</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-left reveal-left">
+          <p class="contact-lead">I'm currently open to full-time roles, internships, and freelance projects. Let's build something great together.</p>
+          <div class="contact-items">
+            <a href="tel:+919025092699" class="contact-item cursor-target">
+              <div class="contact-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="contact-item-info">
+                <span class="contact-item-label">Phone</span>
+                <span class="contact-item-value">+91 9025092699</span>
+              </div>
+            </a>
+            <a href="mailto:2022peccb305@gmail.com" class="contact-item cursor-target">
+              <div class="contact-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="contact-item-info">
+                <span class="contact-item-label">Email</span>
+                <span class="contact-item-value">2022peccb305@gmail.com</span>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/deepak-b-34734b279?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="contact-item cursor-target">
+              <div class="contact-item-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </div>
+              <div class="contact-item-info">
+                <span class="contact-item-label">LinkedIn</span>
+                <span class="contact-item-value">deepak-b-34734b279</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-right reveal-right">
+          <div class="contact-availability-card">
+            <div class="card-header">
+              <span class="status-dot"></span>
+              <h4>Open for Collaboration</h4>
+            </div>
+            <p>I'm currently looking for new opportunities and interesting projects. If you have any questions or just want to say hi, feel free to reach out via email or LinkedIn!</p>
+            <div class="availability-cta">
+              <a href="mailto:2022peccb305@gmail.com" class="btn btn-primary cursor-target">Get in Touch</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">[DB]</div>
+        <p class="footer-copy">© 2025 Deepak B. Built with passion.</p>
+        <div class="footer-links">
+          <a href="mailto:2022peccb305@gmail.com" class="footer-link cursor-target">Email</a>
+          <a href="https://www.linkedin.com/in/deepak-b-34734b279?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener" class="footer-link cursor-target">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
